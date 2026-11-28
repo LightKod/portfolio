@@ -1,0 +1,543 @@
+/* ───────────────────────────────────────────────────────────
+   Pixel-art synthwave theme.
+   Active when <html data-skin="synthwave">. Overrides index.css.
+   ─────────────────────────────────────────────────────────── */
+
+:root[data-skin="synthwave"] {
+  & {
+    --bg: #0d0221;
+    --surface: #150533;
+    --surface-2: #200a49;
+    --ink: #f8ecff;
+    --ink-2: #c9b5ea;
+    --muted: #8b74b8;
+    --line: #34176a;
+    --accent: #ff2a6d;
+    --accent-ink: #1a0010;
+    --accent-soft: rgb(255 42 109 / 0.16);
+    --accent-2: #05d9e8;
+    --sun-top: #f9c80e;
+    --sun-mid: #ff6c11;
+    --sun-bottom: #ff2a6d;
+    --grid-line: #ff2a6d;
+    --stage: #07010f;
+    --shadow: 6px 6px 0 rgb(0 0 0 / 0.45);
+
+    --font-display: "Silkscreen", "Press Start 2P", ui-monospace, monospace;
+    --font-mono: "VT323", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --radius: 0px;
+    --pill: 0px;
+    color-scheme: dark;
+  }
+
+  /* Daytime / vaporwave pastel variant for the light toggle. */
+  &[data-theme="light"] {
+    --bg: #fdeefe;
+    --surface: #fff7ff;
+    --surface-2: #f6dcfb;
+    --ink: #2a0a4a;
+    --ink-2: #5b3a80;
+    --muted: #8f6db0;
+    --line: #e9c2f3;
+    --accent: #e0156a;
+    --accent-ink: #fff4f9;
+    --accent-soft: rgb(224 21 106 / 0.12);
+    --accent-2: #0093a8;
+    --sun-top: #ffb800;
+    --sun-mid: #ff7a3d;
+    --sun-bottom: #ff3c8e;
+    --grid-line: #c25df0;
+    --stage: #1c0636;
+    --shadow: 6px 6px 0 rgb(42 10 74 / 0.18);
+    color-scheme: light;
+  }
+
+  /* ───────────── Global pixel feel ───────────── */
+  body::after {
+    /* CRT scanlines over everything. */
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+  }
+  &[data-theme="light"] body::after {
+    background: repeating-linear-gradient(to bottom, rgb(42 10 74 / 0.05) 0 1px, transparent 1px 3px);
+  }
+
+  :focus-visible {
+    outline: 2px dashed var(--accent-2);
+    border-radius: 0;
+  }
+
+  /* Square everything that used to be rounded. */
+  .button,
+  .icon-button,
+  .chips li,
+  .segmented,
+  .segmented button,
+  .site-header nav a,
+  .feature__open,
+  .row__icon,
+  .row__peek,
+  .gallery__nav,
+  .gallery__count,
+  .gallery__thumbs button,
+  .thumb-badge,
+  .dialog__icon,
+  .badge,
+  .skip-link {
+    border-radius: 0;
+  }
+
+  /* Pixel fonts read small and hate negative tracking. */
+  .hero__name,
+  .section__head h2,
+  .feature__body h3,
+  .archive__bar h3,
+  .row__name,
+  .dialog__info h2,
+  .timeline__body h3,
+  .skills__group li,
+  .contact h2,
+  .prose-page h1,
+  .prose-page h2,
+  .brand,
+  .fact dd {
+    letter-spacing: 0;
+  }
+  .meta,
+  .eyebrow,
+  .fact dt,
+  .section__index,
+  .row__stack,
+  .row__year,
+  .timeline__date,
+  .badge,
+  .skills__group h3,
+  .dialog__group h3,
+  .dialog__time,
+  .chips--quiet li,
+  .contact__base,
+  .back-link,
+  .prose-page__date {
+    font-size: 19px;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+  .gallery__count,
+  .thumb-badge {
+    font-size: 16px;
+  }
+
+  /* ───────────── Controls ───────────── */
+  .button {
+    border: 2px solid var(--ink-2);
+    background: var(--surface);
+    box-shadow: 4px 4px 0 var(--line);
+    transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), background 0.15s, color 0.15s;
+  }
+  .button:hover {
+    border-color: var(--accent-2);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--accent-2);
+  }
+  .button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 transparent;
+  }
+  .button--primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 4px 4px 0 var(--accent-2);
+  }
+  .button--primary:hover {
+    background: var(--accent-2);
+    border-color: var(--accent-2);
+    color: #04131a;
+    box-shadow: 6px 6px 0 var(--accent);
+  }
+  .icon-button {
+    border: 2px solid var(--line);
+  }
+  .icon-button:hover {
+    border-color: var(--accent-2);
+    color: var(--accent-2);
+  }
+  .chips li {
+    border: 2px solid var(--line);
+  }
+  .segmented {
+    border: 2px solid var(--line);
+  }
+  .segmented button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* ───────────── Header ───────────── */
+  .brand {
+    font-size: 15px;
+  }
+  .site-header nav a {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    padding: 4px 10px;
+  }
+  .site-header nav a:hover {
+    color: var(--accent-2);
+    background: transparent;
+  }
+  .site-header nav a:hover::before {
+    content: "> ";
+    color: var(--accent);
+  }
+  .site-header.is-scrolled {
+    box-shadow: 0 2px 0 var(--line);
+  }
+
+  /* ───────────── Hero: sunset, stars, neon floor ───────────── */
+  .hero {
+    --floor-h: clamp(110px, 16vw, 190px);
+    padding-bottom: calc(var(--floor-h) + clamp(40px, 6vw, 72px));
+  }
+  .hero__bg {
+    background: linear-gradient(to bottom, transparent 30%, var(--accent-soft) calc(100% - var(--floor-h)), transparent calc(100% - var(--floor-h)));
+  }
+  .hero__stars {
+    position: absolute;
+    inset: 0 0 40% 0;
+    /* A few hand-placed stars per tile, repeated across the sky. */
+    background:
+      radial-gradient(1.5px 1.5px at 20px 30px, var(--ink) 99%, transparent),
+      radial-gradient(1.5px 1.5px at 140px 90px, var(--ink) 99%, transparent),
+      radial-gradient(2px 2px at 260px 40px, var(--accent-2) 99%, transparent),
+      radial-gradient(1.5px 1.5px at 90px 150px, var(--ink) 99%, transparent),
+      radial-gradient(2px 2px at 210px 170px, var(--sun-top) 99%, transparent),
+      radial-gradient(1.5px 1.5px at 300px 120px, var(--ink) 99%, transparent);
+    background-size: 320px 200px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent);
+    opacity: 0.8;
+    animation: twinkle 3s steps(3) infinite alternate;
+  }
+  &[data-theme="light"] .hero__stars {
+    opacity: 0;
+  }
+  .hero__sun {
+    position: absolute;
+    right: max(4vw, calc((100vw - var(--max)) / 2));
+    bottom: var(--floor-h);
+    width: clamp(220px, 32vw, 440px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, var(--sun-top) 10%, var(--sun-mid) 50%, var(--sun-bottom) 90%);
+    box-shadow: 0 0 60px 10px rgb(255 42 109 / 0.35);
+    /* Classic sliced sun: stripes thicken toward the horizon. */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 52%,
+      transparent 52% 55%,
+      #000 55% 62%,
+      transparent 62% 66%,
+      #000 66% 72%,
+      transparent 72% 77%,
+      #000 77% 82%,
+      transparent 82% 88%,
+      #000 88% 92%,
+      transparent 92%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 52%,
+      transparent 52% 55%,
+      #000 55% 62%,
+      transparent 62% 66%,
+      #000 66% 72%,
+      transparent 72% 77%,
+      #000 77% 82%,
+      transparent 82% 88%,
+      #000 88% 92%,
+      transparent 92%
+    );
+    animation: sun-rise 1.6s 0.2s var(--ease) both;
+  }
+  .hero__grid {
+    /* Fixed-height floor box; the tilted plane lives in ::before so the horizon is its top edge. */
+    inset: auto 0 0 0;
+    height: var(--floor-h);
+    background: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 1;
+    animation: none;
+    perspective: 240px;
+    overflow: hidden;
+    border-top: 2px solid var(--accent);
+    box-shadow: 0 -4px 18px -2px var(--accent);
+  }
+  .hero__grid::before {
+    content: "";
+    position: absolute;
+    left: -60%;
+    right: -60%;
+    top: 0;
+    height: 320%;
+    background-image:
+      linear-gradient(var(--grid-line) 2px, transparent 2px),
+      linear-gradient(90deg, var(--grid-line) 2px, transparent 2px);
+    background-size: 64px 40px;
+    transform: rotateX(64deg);
+    transform-origin: 50% 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%);
+    animation: floor-scroll 2.4s linear infinite;
+  }
+
+  .eyebrow {
+    color: var(--accent-2);
+  }
+  .dot,
+  .dot::after {
+    border-radius: 0;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+  .hero__name {
+    font-weight: 700;
+    font-size: clamp(44px, 10vw, 140px);
+    line-height: 0.95;
+    color: var(--ink);
+    text-shadow:
+      4px 4px 0 var(--accent),
+      8px 8px 0 rgb(5 217 232 / 0.45);
+  }
+  &[data-theme="light"] .hero__name {
+    text-shadow:
+      4px 4px 0 var(--accent),
+      8px 8px 0 rgb(0 147 168 / 0.35);
+  }
+  .hero__name .ch {
+    /* Pixel fonts shouldn't blur in — snap in with stepped motion instead. */
+    animation-name: char-in-pixel;
+    animation-timing-function: steps(4);
+    animation-duration: 0.5s;
+  }
+  .hero__name .ch:hover {
+    color: var(--accent-2);
+    transform: translateY(-0.1em);
+  }
+  .hero__name em {
+    color: var(--accent-2);
+    text-shadow: 4px 4px 0 var(--accent);
+  }
+  .fact {
+    border-left: 2px dashed var(--line);
+  }
+  /* "Now" gets its own line; the numbers sit underneath it. */
+  .fact--now {
+    flex-basis: 100%;
+  }
+  .fact--now + .fact {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .fact dd {
+    font-size: clamp(16px, 1.8vw, 22px);
+    line-height: 1.3;
+  }
+  .fact--now dd span {
+    color: var(--accent-2);
+  }
+
+  /* ───────────── Sections ───────────── */
+  .section {
+    border-top: 2px dashed var(--line);
+  }
+  .section__index {
+    color: var(--accent-2);
+  }
+  .section__index::before {
+    content: "[";
+    color: var(--muted);
+  }
+  .section__index::after {
+    content: "]";
+    color: var(--muted);
+  }
+  .section__head h2 {
+    font-size: clamp(32px, 5vw, 60px);
+    line-height: 1.05;
+    text-shadow: 3px 3px 0 var(--accent);
+  }
+
+  .feature__media {
+    border: 2px solid var(--line);
+    box-shadow: 8px 8px 0 var(--accent);
+    transition: box-shadow 0.15s steps(2), transform 0.15s steps(2);
+  }
+  .feature__media:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 11px 11px 0 var(--accent-2);
+  }
+  .feature__body h3 {
+    font-size: clamp(22px, 2.6vw, 34px);
+    line-height: 1.1;
+  }
+  .feature__body h3 button {
+    background-image: linear-gradient(var(--accent-2), var(--accent-2));
+  }
+  .meta span:first-child {
+    color: var(--accent-2);
+  }
+
+  .archive__bar {
+    border-bottom: 2px solid var(--accent);
+  }
+  .archive__bar h3 {
+    font-size: 20px;
+  }
+  .archive__list li {
+    border-bottom: 2px dashed var(--line);
+  }
+  .row__name {
+    font-size: 16px;
+  }
+  .row:hover .row__go {
+    color: var(--accent-2);
+  }
+  .row__icon {
+    image-rendering: pixelated;
+    border: 2px solid var(--line);
+  }
+  .row__peek {
+    border: 2px solid var(--accent);
+    box-shadow: 6px 6px 0 var(--accent-2);
+  }
+
+  .dialog {
+    border: 2px solid var(--accent);
+    box-shadow: 10px 10px 0 var(--accent-2);
+  }
+  .dialog::backdrop {
+    background: rgb(13 2 33 / 0.75);
+    backdrop-filter: none;
+  }
+  .dialog__info h2 {
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.1;
+  }
+  .gallery__stage {
+    border: 2px solid var(--line);
+  }
+
+  .timeline__item,
+  .timeline__item:first-child {
+    border-color: var(--line);
+    border-style: dashed;
+    border-width: 0 0 2px;
+  }
+  .timeline__item:first-child {
+    border-top-width: 2px;
+  }
+  .timeline__item:first-child .timeline__date {
+    color: var(--accent-2);
+  }
+  .timeline__body h3 {
+    font-size: clamp(16px, 1.8vw, 21px);
+    line-height: 1.3;
+  }
+  .badge--career {
+    color: var(--accent);
+  }
+
+  .skills {
+    border: 2px solid var(--line);
+    gap: 2px;
+  }
+  .skills__group h3 {
+    color: var(--accent-2);
+  }
+  .skills__group li {
+    font-weight: 400;
+    font-size: 15px;
+    padding: 6px 0;
+  }
+  .skills__group li::before {
+    content: "■ ";
+    color: var(--accent);
+    font-size: 10px;
+    vertical-align: 2px;
+  }
+
+  .contact {
+    border-top: 2px solid var(--accent);
+    background:
+      linear-gradient(to top, var(--accent-soft), transparent 70%),
+      var(--surface);
+  }
+  .contact h2 {
+    font-size: clamp(36px, 7vw, 96px);
+    line-height: 1;
+    text-shadow: 4px 4px 0 var(--accent);
+  }
+  .contact__links a:hover {
+    color: var(--accent-2);
+  }
+  .contact__base {
+    border-top: 2px dashed var(--line);
+  }
+
+  .prose-page h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    text-shadow: 3px 3px 0 var(--accent);
+  }
+  .prose-page h2 {
+    font-size: 18px;
+  }
+
+  /* ───────────── Responsive ───────────── */
+  @media (max-width: 640px) {
+    .site-header nav a {
+      font-size: 18px;
+    }
+    .hero__sun {
+      right: -40px;
+      opacity: 0.55;
+    }
+    .hero__name {
+      text-shadow:
+        3px 3px 0 var(--accent),
+        6px 6px 0 rgb(5 217 232 / 0.45);
+    }
+  }
+}
+
+/* ───────────── Keyframes ───────────── */
+@keyframes char-in-pixel {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+@keyframes sun-rise {
+  from {
+    opacity: 0;
+    transform: translateY(30%);
+  }
+}
+@keyframes floor-scroll {
+  to {
+    background-position: 0 40px;
+  }
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.45;
+  }
+}

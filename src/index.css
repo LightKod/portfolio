@@ -131,7 +131,7 @@ img {
 .chips li {
   padding: 4px 10px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--pill, 999px);
   font-size: 13px;
   color: var(--ink-2);
   background: var(--surface);
@@ -149,7 +149,7 @@ img {
   height: 44px;
   padding: 0 18px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--pill, 999px);
   background: var(--surface);
   font-weight: 500;
   font-size: 15px;
@@ -176,7 +176,7 @@ img {
   width: 40px;
   height: 40px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--pill, 999px);
   background: var(--surface);
   transition: border-color 0.2s, background 0.2s;
 }
@@ -222,7 +222,7 @@ img {
 }
 .site-header nav a {
   padding: 8px 12px;
-  border-radius: 999px;
+  border-radius: var(--pill, 999px);
   font-size: 14px;
   color: var(--ink-2);
   transition: color 0.2s, background 0.2s;
@@ -230,6 +230,38 @@ img {
 .site-header nav a:hover {
   color: var(--ink);
   background: var(--surface-2);
+}
+.skin-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 6px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill, 999px);
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+.skin-picker:hover,
+.skin-picker:focus-within {
+  border-color: var(--accent);
+}
+.skin-picker select {
+  max-width: 150px;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+}
+.skin-picker option,
+.skin-picker optgroup {
+  color: #111;
+  background: #fff;
 }
 .theme-icon {
   display: none;
@@ -449,7 +481,7 @@ img {
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: var(--pill, 999px);
   background: var(--accent);
   color: var(--accent-ink);
   font-size: 14px;
@@ -515,13 +547,13 @@ img {
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--pill, 999px);
   background: var(--surface);
 }
 .segmented button {
   padding: 6px 14px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--pill, 999px);
   background: transparent;
   font-size: 14px;
   color: var(--ink-2);
@@ -679,7 +711,7 @@ img {
   width: 40px;
   height: 40px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--pill, 999px);
   background: rgb(255 255 255 / 0.9);
   color: #111;
   transform: translateY(-50%);
@@ -1079,6 +1111,26 @@ img {
   }
 }
 @media (max-width: 640px) {
+  .site-header {
+    gap: 10px;
+  }
+  .brand {
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .skin-picker {
+    padding-left: 8px;
+  }
+  .skin-picker .icon {
+    display: none;
+  }
+  .skin-picker select {
+    max-width: 118px;
+  }
   .fact--now {
     flex-basis: 100%;
   }

@@ -32,6 +32,8 @@ export default function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-name">
       <div className="hero__bg" aria-hidden="true">
+        <div className="hero__stars" />
+        <div className="hero__sun" />
         <div className="hero__grid" />
       </div>
       <div className="hero__copy">

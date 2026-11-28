@@ -1,0 +1,253 @@
+/* Game UI / HUD — the page reads like an in-game menu: cut-corner panels, yellow HUD accents. */
+:root[data-skin="hud"] {
+  & {
+    --bg: #070c11;
+    --surface: #0d1620;
+    --surface-2: #13212d;
+    --ink: #dcf4ff;
+    --ink-2: #93b6c7;
+    --muted: #5b7889;
+    --line: #1d3442;
+    --accent: #ffcc00;
+    --accent-ink: #1a1400;
+    --accent-soft: rgb(255 204 0 / 0.12);
+    --accent-2: #3cf0a0;
+    --stage: #03070a;
+    --shadow: 0 0 0 1px var(--line);
+    --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Share Tech Mono", ui-monospace, monospace;
+    --radius: 0px;
+    --pill: 0px;
+    --cut: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    color-scheme: dark;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse at 50% -20%, rgb(60 240 160 / 0.08), transparent 60%),
+      var(--bg);
+  }
+
+  /* Cut-corner panels and buttons */
+  .button,
+  .feature__media,
+  .skills__group,
+  .dialog,
+  .gallery__stage,
+  .row__peek,
+  .skin-picker,
+  .icon-button {
+    clip-path: var(--cut);
+  }
+  .button {
+    border: 1px solid var(--accent);
+    background: rgb(255 204 0 / 0.06);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 13px;
+  }
+  .button:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+    transform: none;
+  }
+  .button--primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .button--primary:hover {
+    background: var(--accent-2);
+    border-color: var(--accent-2);
+  }
+  .chips li {
+    border-color: var(--line);
+    background: var(--surface-2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .site-header nav a {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+  }
+  .site-header nav a:hover {
+    color: var(--accent);
+    background: transparent;
+  }
+
+  /* Hero: targeting reticle grid + sweeping scan bar */
+  .hero__grid {
+    background-image:
+      linear-gradient(rgb(60 240 160 / 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(60 240 160 / 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero__sun {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
+    box-shadow: 0 0 16px 2px rgb(60 240 160 / 0.5);
+    animation: hud-scan 5s linear infinite;
+  }
+  .eyebrow::before {
+    content: "PLAYER 1 //";
+    color: var(--accent);
+  }
+  .dot,
+  .dot::after {
+    border-radius: 0;
+    background: var(--accent-2);
+  }
+  .hero__name {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    font-size: clamp(54px, 11.5vw, 168px);
+  }
+  .hero__name em {
+    color: var(--accent);
+  }
+  .facts {
+    gap: 10px;
+  }
+  .fact,
+  .fact:first-child {
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent-2);
+    background: rgb(13 22 32 / 0.8);
+  }
+  .fact dt {
+    color: var(--accent-2);
+  }
+  .fact--now dd span {
+    color: var(--accent);
+  }
+
+  /* Sections read like menu screens */
+  .section {
+    border-top: 1px solid var(--line);
+  }
+  .section__index::before {
+    content: "MENU ";
+    color: var(--muted);
+  }
+  .section__head h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  #work .section__head h2::after {
+    content: " / Quest log";
+    color: var(--muted);
+    font-size: 0.4em;
+    letter-spacing: 0.1em;
+  }
+  #skills .section__head h2::after {
+    content: " / Loadout";
+    color: var(--muted);
+    font-size: 0.4em;
+    letter-spacing: 0.1em;
+  }
+  #experience .section__head h2::after {
+    content: " / Save files";
+    color: var(--muted);
+    font-size: 0.4em;
+    letter-spacing: 0.1em;
+  }
+
+  .feature__media {
+    border: 1px solid var(--accent);
+  }
+  .feature__open {
+    border-radius: 0;
+    text-transform: uppercase;
+  }
+  .meta span:first-child {
+    color: var(--accent-2);
+  }
+
+  /* Archive rows as inventory slots */
+  .archive__bar {
+    border-bottom: 1px solid var(--accent);
+  }
+  .segmented {
+    border-color: var(--line);
+  }
+  .segmented button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .row__icon {
+    border-radius: 0;
+    border: 1px solid var(--accent-2);
+    padding: 3px;
+    background: var(--surface-2);
+  }
+  .row:hover {
+    background: linear-gradient(90deg, rgb(255 204 0 / 0.1), transparent);
+  }
+
+  .timeline__item {
+    border-left: 3px solid transparent;
+    padding-left: 16px;
+  }
+  .timeline__item:first-child {
+    border-left-color: var(--accent-2);
+  }
+  .badge {
+    border-radius: 0;
+  }
+  .badge--career {
+    background: rgb(60 240 160 / 0.12);
+    color: var(--accent-2);
+  }
+
+  .skills {
+    gap: 8px;
+    border: 0;
+    background: transparent;
+  }
+  .skills__group {
+    border: 1px solid var(--line);
+  }
+  .skills__group li::before {
+    content: "◆ ";
+    color: var(--accent);
+    font-size: 0.7em;
+  }
+
+  .dialog {
+    border: 1px solid var(--accent);
+  }
+  .contact {
+    border-top: 1px solid var(--accent);
+  }
+  .contact h2 {
+    text-transform: uppercase;
+  }
+  .contact h2::after {
+    content: "_";
+    color: var(--accent);
+    animation: hud-blink 1s steps(1) infinite;
+  }
+}
+
+@keyframes hud-scan {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(70vh);
+  }
+}
+@keyframes hud-blink {
+  50% {
+    opacity: 0;
+  }
+}

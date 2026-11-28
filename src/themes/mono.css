@@ -1,0 +1,214 @@
+/* Minimal mono — pure black on white, one typeface, quiet type, grayscale images until hover. */
+:root[data-skin="mono"] {
+  & {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f4f4f4;
+    --ink: #0a0a0a;
+    --ink-2: #555555;
+    --muted: #9a9a9a;
+    --line: #e7e7e7;
+    --accent: #0a0a0a;
+    --accent-ink: #ffffff;
+    --accent-soft: rgb(0 0 0 / 0.05);
+    --stage: #f4f4f4;
+    --shadow: none;
+    --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, monospace;
+    --radius: 6px;
+    color-scheme: light;
+  }
+
+  .hero__grid {
+    display: none;
+  }
+  .hero {
+    padding-top: clamp(64px, 12vw, 160px);
+  }
+  .dot,
+  .dot::after {
+    background: var(--ink);
+  }
+  .dot::after {
+    animation: none;
+  }
+  .hero__name {
+    font-weight: 500;
+    font-size: clamp(48px, 9vw, 124px);
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+  .hero__line + .hero__line {
+    padding-left: 0;
+    color: var(--muted);
+  }
+  .hero__name .ch:hover {
+    color: var(--ink);
+    transform: none;
+  }
+  .hero__name em {
+    color: var(--ink);
+  }
+  .fact {
+    border-left-color: var(--line);
+  }
+  .fact dd {
+    font-weight: 500;
+    font-size: clamp(18px, 1.8vw, 22px);
+  }
+  .fact--now dd span {
+    color: var(--ink-2);
+  }
+
+  .button {
+    height: auto;
+    padding: 0 0 2px;
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    border-radius: 0;
+    background: none;
+    font-weight: 500;
+  }
+  .button:hover {
+    transform: none;
+    border-color: var(--muted);
+    color: var(--ink-2);
+  }
+  .button--primary,
+  .button--primary:hover {
+    background: none;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .hero__actions {
+    gap: 28px;
+  }
+  .icon-button,
+  .skin-picker {
+    border-color: var(--line);
+  }
+
+  .section {
+    border-top: 1px solid var(--line);
+  }
+  .section__index {
+    color: var(--muted);
+  }
+  .section__head h2 {
+    font-weight: 500;
+    font-size: clamp(28px, 3.6vw, 44px);
+    letter-spacing: -0.04em;
+  }
+  .feature__media {
+    border: 0;
+    box-shadow: none;
+    border-radius: var(--radius);
+  }
+  .feature__media img {
+    filter: grayscale(1);
+    transition: filter 0.4s, transform 0.8s var(--ease);
+  }
+  .feature__media:hover img {
+    filter: none;
+  }
+  .feature__open {
+    background: var(--ink);
+    color: #fff;
+  }
+  .feature__body h3 {
+    font-weight: 500;
+    font-size: clamp(22px, 2.4vw, 30px);
+    letter-spacing: -0.035em;
+  }
+  .feature__body h3 button {
+    background-image: linear-gradient(var(--ink), var(--ink));
+    background-size: 0 1px;
+  }
+  .feature__body h3 button:hover {
+    background-size: 100% 1px;
+  }
+  .meta span:first-child {
+    color: var(--ink);
+  }
+  .chips li {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: var(--muted);
+  }
+  .chips li + li::before {
+    content: "· ";
+  }
+
+  .archive__bar {
+    border-bottom: 1px solid var(--ink);
+  }
+  .archive__bar h3,
+  .row__name {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .row__name {
+    font-size: 17px;
+  }
+  .row:hover {
+    background: var(--surface-2);
+  }
+  .row__icon {
+    filter: grayscale(1);
+  }
+  .segmented {
+    border-color: var(--line);
+  }
+
+  .timeline__item:first-child .timeline__date {
+    color: var(--ink);
+  }
+  .timeline__body h3 {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .timeline__place {
+    color: var(--ink-2);
+  }
+  .badge,
+  .badge--career {
+    background: none;
+    padding: 0;
+    color: var(--muted);
+  }
+
+  .skills {
+    border: 0;
+    background: transparent;
+    gap: 0;
+  }
+  .skills__group {
+    padding: 0 0 24px;
+  }
+  .skills__group h3 {
+    color: var(--muted);
+  }
+  .skills__group li {
+    font-weight: 400;
+    font-size: 17px;
+    padding: 2px 0;
+  }
+
+  .contact {
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+  .contact h2 {
+    font-weight: 500;
+    letter-spacing: -0.05em;
+  }
+  .dialog {
+    border-color: var(--line);
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.25);
+  }
+  .dialog__info h2 {
+    font-weight: 500;
+  }
+}
