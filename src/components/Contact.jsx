@@ -14,7 +14,9 @@ export default function Contact() {
           {profile.socials.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noreferrer"><Icon name={s.label.toLowerCase()} /> {s.label}</a>
           ))}
-          <a href={asset(profile.cvHref)} target="_blank" rel="noreferrer"><Icon name="resume" /> Résumé (PDF)</a>
+          {profile.showResume && (
+            <a href={asset(profile.cvHref)} target="_blank" rel="noreferrer"><Icon name="resume" /> Résumé (PDF)</a>
+          )}
         </div>
       </div>
       <div className="contact__base">

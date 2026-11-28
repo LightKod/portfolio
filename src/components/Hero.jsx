@@ -61,17 +61,19 @@ export default function Hero() {
           </div>
         </dl>
         <div className="hero__actions">
-          <a className="button button--primary" href={asset(profile.cvHref)} target="_blank" rel="noreferrer">
-            <Icon name="resume" /> View résumé
+          {profile.showResume && (
+            <a className="button" href={asset(profile.cvHref)} target="_blank" rel="noreferrer">
+              <Icon name="resume" /> View résumé
+            </a>
+          )}
+          <a className="button button--primary" href={`mailto:${profile.email}`}>
+            <Icon name="mail" /> Contact me
           </a>
           {profile.socials.map((social) => (
             <a key={social.label} className="button" href={social.href} target="_blank" rel="noreferrer">
               <Icon name={social.label.toLowerCase()} /> {social.label}
             </a>
           ))}
-          <a className="button" href={`mailto:${profile.email}`}>
-            <Icon name="mail" /> Contact me
-          </a>
         </div>
       </div>
     </section>
