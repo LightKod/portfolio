@@ -1,5 +1,6 @@
-/* Arcade CRT — whole page behind curved-glass vignette, phosphor glow, flicker, INSERT COIN. */
-:root[data-skin="arcade"] {
+/* Arcade CRT theme — the site's look. Layered on top of index.css (base layout + tokens).
+   Curved-glass vignette, phosphor glow, scanline flicker, INSERT COIN. */
+:root {
   & {
     --bg: #06060c;
     --surface: #0d0d18;
@@ -102,9 +103,6 @@
   }
 
   /* Hero: falling pixel starfield, high-score header */
-  .hero__grid {
-    display: none;
-  }
   .hero__stars {
     position: absolute;
     inset: 0;

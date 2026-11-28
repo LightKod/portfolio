@@ -7,8 +7,8 @@ Stack: React 19 + Vite 6 + Tailwind CSS 3 + React Router 7. Plain JSX (no TypeSc
 - `src/data/` — all content (profile, projects, timeline, skills). Edit data here, not in components.
 - `src/components/` — page sections (`Hero`, `Work`, `ProjectDialog`, `Experience`, `Skills`, `Contact`, `Header`).
 - `src/pages/` — routes (`Home`, `Privacy`).
-- `src/index.css` — all styling. Color/font tokens on `:root` (warm black + orange dark theme is the default); light theme via `[data-theme="light"]`, set by the header toggle and saved in localStorage.
-- `src/themes/` — selectable design styles ("skins"). Registry in `src/themes/index.js` (name, group, light/dark support, Google Fonts loaded on demand); each `<id>.css` is scoped to `:root[data-skin="<id>"]` and overrides `index.css`. `classic` = plain `index.css`. Visitors pick one from the header dropdown (saved in localStorage); default is `DEFAULT_SKIN`.
+- `src/index.css` — base layout, components and design tokens on `:root`.
+- `src/themes/arcade.css` — the site's Arcade CRT look (pixel fonts Press Start 2P + VT323, CRT vignette/scanlines, falling stars, blinking INSERT COIN). Layered on top of `index.css`, overriding its tokens and styles. Dark only; no theme toggle.
 - Asset paths go through `asset()` in `src/lib/asset.js` (handles the Vite base URL).
 
 ## Design & UI resources

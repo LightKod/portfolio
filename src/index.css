@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ───────────── Tokens ─────────────
-   Default: warm black with orange accent (dark). Light variant via [data-theme="light"]. */
+   Base layout tokens. The Arcade CRT look in src/themes/arcade.css overrides colours and fonts. */
 :root {
   --bg: #0f0e0c;
   --surface: #171613;
@@ -27,22 +27,6 @@
   --radius: 14px;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
   color-scheme: dark;
-}
-
-:root[data-theme="light"] {
-  --bg: #f3efe6;
-  --surface: #fbf8f2;
-  --surface-2: #ebe5d8;
-  --ink: #17150f;
-  --ink-2: #4a463d;
-  --muted: #827c6f;
-  --line: #d9d2c2;
-  --accent: #e2501b;
-  --accent-ink: #fff8f2;
-  --accent-soft: rgb(226 80 27 / 0.1);
-  --stage: #121110;
-  --shadow: 0 1px 0 rgb(23 21 15 / 0.04), 0 24px 48px -24px rgb(23 21 15 / 0.25);
-  color-scheme: light;
 }
 
 /* ───────────── Base ───────────── */
@@ -231,51 +215,6 @@ img {
   color: var(--ink);
   background: var(--surface-2);
 }
-.skin-picker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 40px;
-  padding: 0 6px 0 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--pill, 999px);
-  background: var(--surface);
-  color: var(--ink);
-  transition: border-color 0.2s;
-}
-.skin-picker:hover,
-.skin-picker:focus-within {
-  border-color: var(--accent);
-}
-.skin-picker select {
-  max-width: 150px;
-  height: 100%;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: inherit;
-  font-family: var(--font-body);
-  font-size: 14px;
-  cursor: pointer;
-}
-.skin-picker option,
-.skin-picker optgroup {
-  color: #111;
-  background: #fff;
-}
-.theme-icon {
-  display: none;
-}
-.theme-icon--dark {
-  display: block;
-}
-:root[data-theme="light"] .theme-icon--dark {
-  display: none;
-}
-:root[data-theme="light"] .theme-icon--light {
-  display: block;
-}
-
 /* ───────────── Hero ───────────── */
 .hero {
   position: relative;
@@ -283,7 +222,7 @@ img {
   padding: clamp(48px, 9vw, 120px) 0 clamp(64px, 9vw, 120px);
 }
 
-/* Animated backdrop: slowly scrolling grid (full-bleed behind the header too). */
+/* Animated backdrop (full-bleed behind the header too); filled by the theme. */
 .hero__bg {
   position: absolute;
   z-index: -1;
@@ -295,18 +234,6 @@ img {
   overflow: hidden;
   pointer-events: none;
   animation: fade 1.6s ease both;
-}
-.hero__grid {
-  position: absolute;
-  inset: -56px 0 0;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 65% 75% at 40% 45%, #000 15%, transparent 75%);
-  mask-image: radial-gradient(ellipse 65% 75% at 40% 45%, #000 15%, transparent 75%);
-  opacity: 0.7;
-  animation: grid-scroll 6s linear infinite;
 }
 .eyebrow {
   display: inline-flex;
@@ -1055,11 +982,6 @@ img {
     opacity: 0;
   }
 }
-@keyframes grid-scroll {
-  to {
-    background-position: 0 -56px;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1121,15 +1043,6 @@ img {
   .brand span {
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-  .skin-picker {
-    padding-left: 8px;
-  }
-  .skin-picker .icon {
-    display: none;
-  }
-  .skin-picker select {
-    max-width: 118px;
   }
   .fact--now {
     flex-basis: 100%;
