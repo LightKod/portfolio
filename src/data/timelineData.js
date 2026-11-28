@@ -45,10 +45,19 @@ const timelineData = [
     isArrow: true
   },
   {
-    date: "Mar.2025 - Present",
+    date: "Mar.2025 - Jul.2025",
     type: "CAREER",
     text: "Solo Game Developer @ Sol Strix Studio",
     description: "Developing and designing my own games",
+  },
+  {
+    isArrow: true
+  },
+  {
+    date: "Jul.2025 - Present",
+    type: "CAREER",
+    text: "Game Developer @ Mintrocket - Nexon Dev Vina",
+    description: "Working on DAVE THE DIVER and DAVE THE DIVER - In the Jungle",
   },
 ];
 

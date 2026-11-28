@@ -1,20 +1,19 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Privacy from "./screens/Privacy";
-import MonoHome from "./layouts/Homepage";
+import Home from "./pages/Home";
+import Privacy from "./pages/Privacy";
 
-function App() {
+export default function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<MonoHome />} />
-        <Route path="/portfolio" element={<MonoHome />} />
-        <Route path="/portfolio/" element={<MonoHome />} />
-        <Route path="/portfolio/mono" element={<MonoHome />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/portfolio" element={<Home />} />
+        <Route path="/portfolio/" element={<Home />} />
+        <Route path="/portfolio/mono" element={<Home />} />
         <Route path="/portfolio/privacy" element={<Privacy />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="*" element={<Home />} />
       </Routes>
     </Router>
   );
 }
-
-export default App;

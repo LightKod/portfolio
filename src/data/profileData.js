@@ -4,8 +4,6 @@ const profileData = {
   origin: "Vietnam",
   email: "solstrixstudio@example.com",
   cvHref: "/portfolio/docs/cv.pdf",
-  intro:
-    "I build stuffs and create things",
   socials: [
     {
       label: "GitHub",

@@ -1,6 +1,5 @@
 import elemental_labyrinth from './elemental-labyrinth';
 import world_of_blast from './world-of-blast';
-import vou_game from './vou-game';
 import minos_world from './minos-world';
 import tap_master_3d from './tap-master-3d';
 import tcg_shop from './tcg-shop';
@@ -21,7 +20,6 @@ const projects = [
     snake_game,
     world_of_blast,
     tcg_shop,
-    vou_game,
 ];
 
 export default projects;
