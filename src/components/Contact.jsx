@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import Icon from "./Icon";
 import profile from "../data/profileData";
 import { asset } from "../lib/asset";
@@ -21,7 +20,7 @@ export default function Contact() {
       </div>
       <div className="contact__base">
         <span>© {new Date().getFullYear()} {profile.name}</span>
-        <Link to="/portfolio/privacy">Privacy policy</Link>
+        {/* Privacy policy is not linked from the site; it stays reachable at /portfolio/privacy for app store listings. */}
       </div>
     </footer>
   );
